@@ -287,7 +287,7 @@
         <button id="muteBtn" type="button" class="pill-btn">🔊 Звук</button>
         <button id="replayVoBtn" type="button" class="pill-btn">↻ Сначала</button>
       </div>
-      <button id="finaleToggleBtn" type="button" class="counter-pill">1 / 38</button>
+      <button id="finaleToggleBtn" type="button" class="counter-pill">1 / 39</button>
     </div>
 
     <button id="prevBtn" type="button" class="side-nav prev" aria-label="Назад">‹</button>
@@ -334,7 +334,8 @@
       const tickerViewport = document.getElementById('tickerViewport');
       const tickerTrack = document.getElementById('tickerTrack');
 
-      const PHOTO_INTERVAL_SEC = 3.0; // 38 photos * 3.0s = 114.0s -> lands right on Kremlin Chimes & Final Chorus!
+      const FIRST_PHOTO_SEC = 5.8;   // First photo of son Mikhail holds for ~6 seconds!
+      const PHOTO_INTERVAL_SEC = 2.85; // Remaining 38 photos * 2.85s + 5.8s = 114.1s -> lands right on Kremlin Chimes!
 
       let photos = ['../photo_1.jpg'];
       let currentIdx = -1;
@@ -406,14 +407,22 @@
         })
         .catch(() => showPhoto(0));
 
+      function scheduleManualAdvance() {
+        if (manualTimer) clearTimeout(manualTimer);
+        const delayMs = currentIdx === 0 ? 5800 : 3000;
+        manualTimer = setTimeout(() => {
+          if (!finaleMode) {
+            showPhoto(currentIdx + 1);
+            scheduleManualAdvance();
+          }
+        }, delayMs);
+      }
+
       function manualStep(delta) {
         manualPhotoOverride = true;
         if (finaleMode) exitFinale(delta > 0 ? 0 : photos.length - 1);
         else showPhoto(currentIdx + delta);
-        if (manualTimer) clearInterval(manualTimer);
-        manualTimer = setInterval(() => {
-          if (!finaleMode) showPhoto(currentIdx + 1);
-        }, 3000);
+        scheduleManualAdvance();
       }
 
       prevBtn.addEventListener('click', () => manualStep(-1));
@@ -423,8 +432,7 @@
         if (finaleMode) {
           manualPhotoOverride = true;
           exitFinale(0);
-          if (manualTimer) clearInterval(manualTimer);
-          manualTimer = setInterval(() => { if (!finaleMode) showPhoto(currentIdx + 1); }, 3000);
+          scheduleManualAdvance();
         } else {
           manualPhotoOverride = true;
           enterFinale();
@@ -618,12 +626,16 @@
           progressFill.style.width = Math.min(100, (t / dur) * 100).toFixed(1) + '%';
 
           if (!manualPhotoOverride && !audio.paused) {
-            const totalPhotoTime = photos.length * PHOTO_INTERVAL_SEC; // 38 * 3.0 = 114.0s
+            const restCount = Math.max(0, photos.length - 1);
+            const totalPhotoTime = FIRST_PHOTO_SEC + restCount * PHOTO_INTERVAL_SEC;
             if (t >= totalPhotoTime) {
               enterFinale();
             } else {
-              if (finaleMode) exitFinale(Math.floor(t / PHOTO_INTERVAL_SEC));
-              const targetIdx = Math.min(photos.length - 1, Math.floor(t / PHOTO_INTERVAL_SEC));
+              let targetIdx = 0;
+              if (t >= FIRST_PHOTO_SEC && restCount > 0) {
+                targetIdx = Math.min(photos.length - 1, 1 + Math.floor((t - FIRST_PHOTO_SEC) / PHOTO_INTERVAL_SEC));
+              }
+              if (finaleMode) exitFinale(targetIdx);
               if (targetIdx !== currentIdx) showPhoto(targetIdx);
             }
           }
@@ -726,7 +738,7 @@
         audio.play().catch(() => {});
 
         manualPhotoOverride = false;
-        if (manualTimer) clearInterval(manualTimer);
+        if (manualTimer) clearTimeout(manualTimer);
         exitFinale(0);
         showStarted = true;
         freeScrollX = tickerViewport.clientWidth || 360;
@@ -741,7 +753,7 @@
 
       replayVoBtn.addEventListener('click', () => {
         manualPhotoOverride = false;
-        if (manualTimer) clearInterval(manualTimer);
+        if (manualTimer) clearTimeout(manualTimer);
         audio.currentTime = 0;
         audio.muted = false;
         muteBtn.textContent = '🔊 Звук';
