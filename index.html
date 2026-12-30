@@ -226,7 +226,7 @@
       <div id="line0" class="story-heading vo-line">✦ С Новым 2027 годом! ✦</div>
       <div class="vo-lines">
         <p id="line1" class="vo-line">От всей души хочу пожелать тебе в этом году тепла, спокойствия, крепкого здоровья и настоящего счастья.</p>
-        <p id="line2" class="vo-line">Спасибо тебе за нашего замечательного ребёнка — за твою заботу, терпение и доброту.</p>
+        <p id="line2" class="vo-line">Спасибо тебе за нашего замечательного сына Михаила — за твою заботу, терпение и доброту.</p>
         <p id="line3" class="vo-line">Пусть в доме всегда будет уютно и светло, все задуманные планы легко осуществляются, а каждый день нового года приносит радость, улыбки и только хорошие новости. С праздником!</p>
       </div>
       <div class="progress-bar-wrap">
@@ -282,7 +282,7 @@
         if (photos.length <= 1) return;
         slideTimer = setInterval(() => {
           showPhoto(currentIdx + 1);
-        }, 5600);
+        }, 4200);
       }
 
       fetch('photos.json?t=' + Date.now())
@@ -318,12 +318,12 @@
         touchStartX = null;
       }, { passive: true });
 
-      /* ---------- Synchronized Voiceover Highlighting (exact VTT timings + 2.6s intro) ---------- */
+      /* ---------- Synchronized Voiceover Highlighting (exact VTT timings + 3.2s upbeat intro) ---------- */
       const cues = [
-        { id: 'line0', start: 2.5,  end: 6.55 },
-        { id: 'line1', start: 6.55, end: 14.23 },
-        { id: 'line2', start: 14.23, end: 20.81 },
-        { id: 'line3', start: 20.81, end: 33.60 }
+        { id: 'line0', start: 3.2,  end: 7.10 },
+        { id: 'line1', start: 7.10, end: 14.71 },
+        { id: 'line2', start: 14.71, end: 21.48 },
+        { id: 'line3', start: 21.48, end: 34.20 }
       ];
 
       audio.addEventListener('timeupdate', () => {
