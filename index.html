@@ -211,7 +211,7 @@
       <div class="env-icon">❄️✨🎄</div>
       <div class="env-year">Новый 2027 Год</div>
       <div class="env-title">Тёплое новогоднее поздравление</div>
-      <p class="env-sub">С самыми добрыми пожеланиями от Александра и Михаила</p>
+      <p class="env-sub">С самыми добрыми пожеланиями от Александра</p>
       <div class="voice-badge">🎙 Внутри музыка и голосовое поздравление</div>
       <button id="openCardBtn" type="button" class="open-btn">✨ Открыть и включить звук</button>
     </div>
@@ -240,7 +240,7 @@
         <p id="line3" class="vo-line">Давай оставим все обиды и недопонимания в уходящем году. Пожалуйста, не держи на меня зла — мне правда очень хочется, чтобы мы могли нормально и по-доброму общаться.</p>
         <p id="line4" class="vo-line">Пусть в доме всегда будет уютно и светло, а каждый день нового года приносит радость, улыбки и только хорошие новости. С праздником!</p>
       </div>
-      <div id="line5" class="signature-line vo-line">С теплом — от Александра и Михаила 🎄</div>
+      <div id="line5" class="signature-line vo-line">С теплом — от Александра 🎄</div>
       <div class="progress-bar-wrap">
         <div id="audioProgress" class="progress-bar-fill"></div>
       </div>
@@ -294,7 +294,7 @@
         if (photos.length <= 1) return;
         slideTimer = setInterval(() => {
           showPhoto(currentIdx + 1);
-        }, 4200);
+        }, 3900);
       }
 
       fetch('photos.json?t=' + Date.now())
